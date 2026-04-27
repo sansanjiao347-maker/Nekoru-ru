@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My YouTube Channel</title>
+    <style>
+        /* 基本スタイル：鮮やかな水色 */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+            background-color: #00BFFF; /* 鮮やかな水色 (DeepSkyBlue) */
+            color: #333;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* モバイル版のアスペクトを意識したコンテナ */
+        .container {
+            width: 100%;
+            max-width: 480px; /* スマホの幅に制限 */
+            min-height: 100vh;
+            background-color: rgba(255, 255, 255, 0.1); /* 背景を少し透かす */
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        /* セクション共通 */
+        section {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* ロゴ部分 */
+        .logo-area img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid white;
+        }
+
+        /* チャンネル情報 */
+        .profile h1 {
+            margin: 10px 0 5px;
+            font-size: 1.5rem;
+        }
+        .stats {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        .tag {
+            display: inline-block;
+            background: #ff4500;
+            color: white;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* GIF挿入用スペース (16:9) */
+        .gif-container {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: #eee; /* プレースホルダー色 */
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        /* --- 動画紹介セクションのスタイル（説明テキスト版） --- */
+.video-category {
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.video-category h3 {
+    font-size: 1.1rem;
+    color: #00BFFF;
+    border-left: 4px solid #00BFFF;
+    padding-left: 10px;
+    margin-bottom: 10px;
+}
+
+/* 横並びのコンテナ */
+.short-container {
+    display: flex;
+    gap: 12px; 
+    align-items: stretch; /* 動画と説明文の高さを揃える */
+}
+
+/* 動画の枠 */
+.short-media-video {
+    flex: 1;
+    min-width: 0;
+}
+
+.short-media-video video {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    background: #000;
+    border-radius: 8px;
+    object-fit: cover;
+    display: block;
+}
+
+/* 【ここが変更】右側の説明テキストエリア */
+.short-media-desc {
+    flex: 1;
+    min-width: 0;
+    background: rgba(255, 255, 255, 0.8); /* 少し透けた白背景 */
+    border-radius: 8px;
+    padding: 12px;
+    box-sizing: border-box;
+    aspect-ratio: 9 / 16; /* 動画と同じ比率に固定 */
+    overflow-y: auto;    /* 文字が多くなればスクロール可能 */
+    border: 1px solid #00BFFF; /* 枠線を水色に */
+}
+
+.short-media-desc h4 {
+    margin: 0 0 8px 0;
+    font-size: 0.95rem;
+    color: #00BFFF;
+    border-bottom: 1px solid #eee;
+}
+
+.short-media-desc p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* GIF・メイン動画コンテナ（16:9） */
+.gif-container {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: #eee;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+.gif-container img,
+.gif-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 案件リストのアイテム設定（縦並び・間隔調整版） */
+.company-item {
+    display: flex;         /* 横並びの構造は維持（ロゴと文字のため） */
+    align-items: center;   /* 縦方向の真ん中に揃える */
+    gap: 15px;             /* ロゴと名前の間の隙間 */
+    margin-bottom: 15px;   /* ★案件同士の縦の間隔を空ける */
+    padding: 12px;
+    background: #f9f9f9;   /* 軽く背景色をつけると見やすい */
+    border-radius: 10px;
+    text-align: left;      /* 文字を左寄せに固定 */
+}
+
+/* 最後のアイテムだけは下の余白をなくす（任意） */
+.company-item:last-child {
+    margin-bottom: 0;
+}
+
+/* ロゴ画像の設定 */
+.company-logo {
+    width: 40px;           /* ロゴのサイズ（お好みで調整） */
+    height: 40px;
+    border-radius: 6px;    /* 少し角を丸くする */
+    object-fit: contain;   /* 画像を潰さずに収める */
+}
+
+.company-name {
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+/* 背景全体を鮮やかに動かす設定 */
+.cyber-cat-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* 複数の水色を混ぜた鮮やかなグラデーション */
+    background: linear-gradient(125deg, #00BFFF, #00fbff, #0077ff, #00BFFF);
+    background-size: 400% 400%; /* 背景を大きくして動かす準備 */
+    animation: gradient-flow 15s ease infinite; /* 常にゆらゆら動かす */
+    z-index: -2;
+}
+
+/* 背景グラデーションがゆらゆら動くアニメーション */
+@keyframes gradient-flow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 既存のグリッド設定も少し光らせる */
+.cyber-cat-bg .grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.2) 1px, transparent 1px);
+    background-size: 80px 80px;
+    animation: grid-flow 20s linear infinite;
+    z-index: -1;
+    /* 画面端を少し暗くして中心を光らせる（ヴィネット効果） */
+    box-shadow: inset 0 0 100px rgba(0,0,0,0.2);
+}
+
+.paws {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.paw {
+    position: absolute;
+    font-size: 30px;
+    color: rgba(255, 255, 255, 0.2);
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+    opacity: 0;
+    animation: paw-flow 10s linear infinite;
+}
+
+
+
+/* 肉球が流れるエリア */
+.paws {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+}
+
+/* 各肉球の設定（エンドレスループ） */
+.paw {
+    position: absolute;
+    font-size: 30px;
+    color: rgba(255, 255, 255, 0.2); /* 最初は薄く */
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.8); /* ネオンブルーの光 */
+    opacity: 0;
+    animation: paw-flow 10s linear infinite;
+}
+
+/* 肉球ごとのタイミングと位置のランダム設定 */
+.paw:nth-child(1) { left: 10%; animation-delay: 0s; font-size: 20px; }
+.paw:nth-child(2) { left: 40%; animation-delay: 2s; font-size: 35px; animation-duration: 12s; }
+.paw:nth-child(3) { left: 70%; animation-delay: 5s; font-size: 25px; animation-duration: 8s; }
+.paw:nth-child(4) { left: 85%; animation-delay: 8s; font-size: 30px; }
+
+/* --- アニメーション定義 --- */
+
+/* グリッドが奥へ流れる */
+@keyframes grid-flow {
+    0% { transform: translateZ(0) translateY(0); }
+    100% { transform: translateZ(0) translateY(100px); }
+}
+
+/* 肉球が上から下へ、光りながら流れる */
+@keyframes paw-flow {
+    0% {
+        top: -10%;
+        opacity: 0;
+        transform: scale(0.5) rotate(0deg);
+    }
+    10% {
+        opacity: 1; /* 出現して光る */
+        transform: scale(1) rotate(10deg);
+    }
+    90% {
+        opacity: 1;
+        transform: scale(1) rotate(-10deg);
+    }
+    100% {
+        top: 110%; /* 画面下に消える */
+        opacity: 0;
+        transform: scale(0.8) rotate(0deg);
+    }
+
+    
+
+    
+    
+}
+
+/* --- リンク・ボタンセクションの追加 --- */
+.links {
+    display: flex;
+    flex-direction: column; /* ボタンを縦に並べる */
+    gap: 10px;              /* ボタン同士の間隔 */
+    position: relative;     /* 背景より上に表示させる */
+    z-index: 5;             /* 肉球の下に隠れないようにする */
+    margin: 20px 0;         /* 前後の余白 */
+}
+
+.links a {
+    display: block;
+    background: #333;       /* ボタンの背景色（黒系） */
+    color: white;           /* 文字色 */
+    text-decoration: none;  /* 下線を消す */
+    padding: 12px;
+    border-radius: 8px;     /* 角を丸く */
+    font-weight: bold;
+    transition: all 0.3s;   /* 変化をふわっとさせる */
+}
+
+/* マウスを乗せたとき、またはスマホでタップしたときの反応 */
+.links a:hover {
+    background: #555;       /* 少し明るくする */
+    transform: translateY(-2px); /* 少し上に浮く（かっこいい演出） */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+    </style>
+</head>
+<body>
+
+<body>
+
+<body> <div class="cyber-cat-bg">
+        <div class="grid"></div>
+        <div class="paws">
+            <div class="paw">🐾</div>
+            <div class="paw">🐾</div>
+            <div class="paw">🐾</div>
+            <div class="paw">🐾</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="logo-area">
+            <img src="ImageSozai/Nekoru-ru(icon).jpg" alt="Channel Logo">
+        </div>
+
+        <div class="profile">
+            <h1>ネコるんる</h1>
+            <div class="stats">チャンネル登録者数：28,430人</div>
+            <span class="tag">原神配信者</span>
+        </div>
+
+        <div class="gif-container">
+            <video src="ImageSozai/Nekoru-rump4.mp4" autoplay muted loop playsinline></video>
+        </div>
+
+        <section class="links">
+            <a href="https://youtube.com/@user-nekoru-ru_genshin?si=llP_jp4FX8_ataYp" target="_blank">YouTube</a>
+            <a href="https://x.com/nekori_ru" target="_blank">X (Twitter)</a>
+            <a href="mailto:sansanjiao347@gmail.com">お仕事・案件はこちらから (GMail)</a>
+        </section>
+
+    <section class="description">
+    <h2>主に出している動画紹介（Shorts）</h2>
+
+    <div class="video-category">
+    <h3>海外ネタの再構築：日本式儀式によるガチャ運検証動画</h3>
+    <div class="short-container">
+        <div class="short-media-video">
+            <video class="video-item" controls preload="metadata">
+                <source src="ImageSozai/Shorts1.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="short-media-desc">
+            <h4>動画の解説</h4>
+            <p>
+                「海外の原神コミュニティで流行している『独自のガチャ祈願の儀式』をベースにアレンジを加えた全力のガチャ動画です！<br><br>
+                単なるネタ動画ではなく、本物の10万円札や神聖な空気感を作るための小道具など、『本気で当たりやすい環境』を整えて挑みました。
+                日本の伝統的な参拝作法と海外のユーモアを融合させた、世界に一つだけの祈願の様子でガチャを引いた動画です」
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="video-category">
+    <h3>AIハイブリッド制作：独自着想によるキャラクターショート映像</h3>
+    <div class="short-container">
+        <div class="short-media-video">
+            <video class="video-item" controls preload="metadata">
+                <source src="ImageSozai/Shorts2.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="short-media-desc">
+            <h4>動画の解説</h4>
+            <p>
+                「独自のネタや世界観を形にするため、画像・映像生成AIをフル活用して制作した完全オリジナル動画です。<br><br>
+                まず自分の文などでまとめたアイディアをAI画像で具現化し、さらに緻密に言語化してAI動画へと昇華させました。
+                生成された素材をそのまま使うのではなく、自分の感性で細部まで再編集・アレンジを加えることで、AIだけでは生み出せない独特の空気感とテンポを追求した意欲作です！
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="video-category">
+    <h3>制作時間30分！AIを活用したスマートすぎる情報発信のカタチ</h3>
+    <div class="short-container">
+        <div class="short-media-video">
+            <video class="video-item" controls preload="metadata">
+                <source src="ImageSozai/Shorts3.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="short-media-desc">
+            <h4>動画の解説</h4>
+            <p>
+                「視聴者が一番知りたい情報を15秒に凝縮した、究極の『タイパ』重視の検証動画です。<br><br>
+                企画の種火としてAIからアイデアを抽出し、自らのゲーム知識を掛け合わせてアレンジ。
+                AIによるネタ選定から完成までを30分以内で完結させる超効率的なワークフローを構築しています。
+                圧倒的な生産性と視聴者の満足度を両立させた、戦略的で常連のショート動画作品です。
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="video-category">
+    <h3>信頼とセンスを両立させた、世界最高峰の原神ネタ集</h3>
+    <div class="short-container">
+        <div class="short-media-video">
+            <video class="video-item" controls preload="metadata">
+                <source src="ImageSozai/Shorts4.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="short-media-desc">
+            <h4>動画の解説</h4>
+            <p>
+                「世界中のクリエイターによる驚きの映像を、独自の感性で厳選・ランク付けしたキュレーション動画です。<br><br>
+                本作の最大の特徴は、映像の使用にあたって海外の権利者一人ひとりと直接交渉を行い、正式な許可を得ている点にあります。
+                一本の完成までに膨大な時間とコミュニケーションを要しますが、その分、他では見られない高品質かつ信頼性の高いコンテンツを実現しました。
+            </p>
+        </div>
+    </div>
+</div>
+    
+    </section>
+
+   <section class="work">
+    <h2>案件先紹介</h2>
+    <p>これまでにお手伝いさせていただいた企業様や案件先をご紹介します。</p>
+
+    <div class="company-item">
+        <img src="ImageSozai/Kabusikikaisya Sta-ro-do.jpg" class="company-logo">
+        <div class="company-name">株式会社Starroad様<br>現在も契約中</div>
+    </div>
+
+    <div class="company-item">
+        <img src="ImageSozai/Kabusikikaisya ENEKYE.jpg" class="company-logo">
+        <div class="company-name">株式会社ENEKEY様<br>現在も契約中</div>
+    </div>
+</section>
+
+<script>
+    // ページ内のすべての動画を取得
+    const allVideos = document.querySelectorAll('.video-item');
+
+    allVideos.forEach(video => {
+        // 動画が再生されたときのイベントを監視
+        video.addEventListener('play', () => {
+            // 他の動画をループして一時停止させる
+            allVideos.forEach(otherVideo => {
+                if (otherVideo !== video) {
+                    otherVideo.pause();
+                }
+            });
+        });
+    });
+</script>
+
+</body>
